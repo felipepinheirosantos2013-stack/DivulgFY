@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Divulgação de Produtos Digitais</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    padding: 20px;
+  }
+  .container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+  }
+  h1 {
+    color: #4CAF50;
+    text-align: center;
+  }
+  .ebook {
+    border-bottom: 1px solid #ddd;
+    padding: 15px 0;
+  }
+  .ebook:last-child {
+    border-bottom: none;
+  }
+  .ebook h2 {
+    margin: 0 0 8px 0;
+  }
+  .buttons a {
+    display: inline-block;
+    margin-right: 10px;
+    padding: 10px 20px;
+    background: #4CAF50;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+  }
+  .buttons a:hover {
+    background: #45a049;
+  }
+  #logout {
+    float: right;
+    background: #e74c3c;
+    padding: 8px 15px;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+  <button id="logout" onclick="logout()">Sair</button>
+
+  <div class="container">
+    <h1>Divulgação de Produtos Digitais</h1>
+
+    <div id="ebooks-list">
+      <!-- Lista de ebooks será inserida aqui -->
+    </div>
+  </div>
+
+  <script>
+    // Verifica se está logado
+    const loggedInUser = localStorage.getItem('loggedInUser');
+    if (!loggedInUser) {
+      window.location.href = 'login.html'; // Redireciona para login se não estiver logado
+    }
+
+    // Lista de ebooks (você pode editar e adicionar mais aqui)
+    const ebooks = [
+      {
+        nome: "Ebook Receita Fácil",
+        descricao: "O melhor ebook de receitas rápidas e fáceis.",
+        linkVenda: "https://kiwify.app/AgS83C2"
+      },
+      {
+        nome: "Ebook Receita Completa",
+        descricao: "Receitas detalhadas para todas as ocasiões.",
+        linkVenda: "https://kiwify.app/Q0n57Ca"
+      }
+    ];
+
+    const ebooksListDiv = document.getElementById('ebooks-list');
+
+    ebooks.forEach(ebook => {
+      const div = document.createElement('div');
+      div.classList.add('ebook');
+
+      div.innerHTML = `
+        <h2>${ebook.nome}</h2>
+        <p>${ebook.descricao}</p>
+        <div class="buttons">
+          <a href="${ebook.linkVenda}" target="_blank">Página de Venda</a>
+        </div>
+      `;
+
+      ebooksListDiv.appendChild(div);
+    });
+
+    function logout() {
+      localStorage.removeItem('loggedInUser');
+      window.location.href = 'login.html';
+    }
+  </script>
+</body>
+</html>
